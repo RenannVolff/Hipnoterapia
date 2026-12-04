@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lúcio Andrade Hipnoterapia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: página única. Hero com espiral e partículas reagindo ao mouse, seções alternando azul-noite e petróleo. Tema escuro por escolha. */
+:root{
+  --bg:#0a101d; --bg2:#0f1829; --card:#142039; --line:#24365c;
+  --text:#e8ecf5; --muted:#a3afc7; --accent:#e9b85c; --accent2:#f5d189; --accent-ink:#1a1305; --teal:#5fb8b0;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Figtree",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative}
+.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--accent-ink);font:inherit;font-weight:600;padding:14px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 28px -10px rgba(233,184,92,.6);transition:transform .25s,box-shadow .25s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(233,184,92,.75)}
+.btn:hover::after{left:130%}
+.btn.ghost{background:rgba(255,255,255,.03);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rv{opacity:.55;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:linear-gradient(90deg,var(--teal),var(--accent));transform:scaleX(0);transform-origin:0 50%}
+header{position:sticky;top:0;z-index:20;background:rgba(10,16,29,.78);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+header.scrolled{border-color:var(--line);background:rgba(10,16,29,.94)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.brand{font-family:var(--display);font-size:1.5rem;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:26px;height:26px;border-radius:50%;background:repeating-radial-gradient(circle,var(--accent) 0 2px,transparent 2px 6px);animation:spin 14s linear infinite}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+nav a:not(.btn){text-decoration:none;color:var(--muted);font-size:.95rem;position:relative;padding:4px 0}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:not(.btn):hover{color:var(--text)}
+nav a:not(.btn):hover::after{transform:scaleX(1)}
+nav .btn{padding:9px 20px;font-size:.92rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:760px){nav a:not(.btn){display:none}}
+</style>
+<div id="prog"></div>
+<header id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#topo"><i></i><b style="font-weight:600">Lúcio Andrade <span>Hipnoterapia</span></b></a>
+    <nav aria-label="Principal">
+      <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#respire">Respire</a><a href="#videos">Vídeos</a><a href="#duvidas">Dúvidas</a>
+      <a class="btn" href="#contato">Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+#topo{position:relative;overflow:hidden;padding:96px 0 84px;background:radial-gradient(120% 90% at 78% 40%,#142544 0,var(--bg) 62%)}
+#topo canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:float 14s ease-in-out infinite}
+.orb.a{width:340px;height:340px;background:rgba(233,184,92,.20);left:-90px;top:30px}
+.orb.b{width:420px;height:420px;background:rgba(95,184,176,.16);right:-100px;bottom:-120px;animation-delay:-6s}
+@keyframes float{50%{transform:translate(30px,-26px) scale(1.08)}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--teal);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--teal)}
+#topo h1{font-size:clamp(2.7rem,6.6vw,5rem);max-width:15ch}
+#topo h1 em{font-style:italic;background:linear-gradient(100deg,var(--accent) 20%,#fff3d0 45%,var(--accent) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+#topo .lead{max-width:50ch;color:var(--muted);font-size:1.17rem;margin:24px 0 34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:14px;flex-wrap:wrap;margin-top:54px;max-width:640px}
+.facts div{flex:1 1 150px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(20,32,57,.55);backdrop-filter:blur(6px)}
+.facts b{display:block;font-family:var(--display);font-size:2.1rem;line-height:1.1;color:var(--accent);font-weight:600}
+.facts span{color:var(--muted);font-size:.9rem}
+.hi{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hi:nth-child(2){animation-delay:.1s}.hi:nth-child(3){animation-delay:.2s}.hi:nth-child(4){animation-delay:.3s}.hi:nth-child(5){animation-delay:.4s}
+@keyframes rise{from{opacity:.4;transform:translateY(24px)}}
+</style>
+<section id="topo">
+  <canvas id="espiral" aria-hidden="true"></canvas>
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <p class="eyebrow hi">Hipnose clínica e consultoria</p>
+    <h1 class="hi">Mude o que a força de vontade <em>sozinha</em> não resolveu</h1>
+    <p class="lead hi">Sessões individuais de hipnoterapia para ansiedade, sono, hábitos e autoconfiança. Um processo calmo, com acompanhamento e sem mistério.</p>
+    <div class="cta hi">
+      <a class="btn" href="#contato">Agendar uma conversa gratuita</a>
+      <a class="btn ghost" href="#videos">Ver como funciona</a>
+    </div>
+    <div class="facts hi">
+      <div><b>+1.200</b><span>sessões realizadas</span></div>
+      <div><b>9 anos</b><span>de atuação</span></div>
+      <div><b>Presencial</b><span>e online</span></div>
+    </div>
+    <p style="margin-top:18px;font-size:.8rem;color:var(--muted)">Números de exemplo. Troque pelos dados reais.</p>
+  </div>
+</section>
+
+<style>
+.strip{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:16px 0;white-space:nowrap}
+.strip div{display:inline-flex;gap:44px;animation:marq 38s linear infinite;padding-right:44px}
+.strip span{font-family:var(--display);font-size:1.35rem;font-style:italic;color:var(--muted);display:inline-flex;align-items:center;gap:44px}
+.strip span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<div class="strip" aria-hidden="true"><div>
+  <span>Ansiedade</span><span>Sono</span><span>Foco</span><span>Autoconfiança</span><span>Hábitos</span><span>Estresse</span><span>Bem-estar</span>
+  <span>Ansiedade</span><span>Sono</span><span>Foco</span><span>Autoconfiança</span><span>Hábitos</span><span>Estresse</span><span>Bem-estar</span>
+</div></div>
+
+<style>
+section.s{padding:96px 0;position:relative}
+section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.s h2{font-size:clamp(2.1rem,4.6vw,3.2rem);margin-bottom:14px}
+.s .sub{color:var(--muted);max-width:56ch;margin-bottom:46px}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:22px;border:1px solid var(--line);background:radial-gradient(circle at 50% 38%,#2a4470 0,#15213a 55%,#0d1627 100%);display:grid;place-items:end center;padding:20px;color:var(--muted);font-size:.85rem;text-align:center;overflow:hidden}
+.portrait::before{content:"";position:absolute;inset:-30%;background:repeating-radial-gradient(circle at 50% 40%,rgba(233,184,92,.14) 0 1px,transparent 1px 22px);animation:pulse 8s ease-in-out infinite}
+.portrait::after{content:"";position:absolute;inset:14px;border:1px solid rgba(233,184,92,.35);border-radius:14px}
+.portrait span{position:relative;z-index:1}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.about p+p{margin-top:16px}
+.about p{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--text);background:rgba(255,255,255,.02);transition:border-color .25s,transform .25s}
+.tags span:hover{border-color:var(--accent);transform:translateY(-2px)}
+@media (max-width:760px){.about{grid-template-columns:1fr}.portrait{max-width:320px}}
+</style>
+<section class="s" id="sobre">
+  <div class="wrap about">
+    <div class="portrait"><span>Espaço para a foto profissional</span></div>
+    <div>
+      <p class="eyebrow">Sobre</p>
+      <h2>Hipnose é um estado natural de foco, usado com método</h2>
+      <p>Você já ficou tão envolvido em um filme ou em uma música que perdeu a noção do tempo. A hipnose usa esse estado de atenção concentrada para trabalhar padrões que se repetem: medo, tensão, insônia, compulsões.</p>
+      <p>Eu sou o Lúcio. Atendo com ética, sem espetáculo e com o seu consentimento em cada etapa. Você fica consciente o tempo todo e sai da sessão sabendo o que fazer em seguida.</p>
+      <div class="tags"><span>Hipnoterapeuta certificado</span><span>Atendimento sigiloso</span><span>Presencial e online</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(233,184,92,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:rgba(233,184,92,.55);box-shadow:0 22px 40px -22px rgba(0,0,0,.8)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card h3{font-size:1.6rem}
+.card p{color:var(--muted);font-size:.97rem}
+.card .ic{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(233,184,92,.08);display:grid;place-items:center;margin-bottom:6px}
+.card .ic svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card .tag{color:var(--teal);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.card a{margin-top:auto;padding-top:10px;color:var(--accent);text-decoration:none;font-weight:600;font-size:.95rem}
+.card a::after{content:" →";display:inline-block;transition:transform .25s}
+.card a:hover::after{transform:translateX(5px)}
+</style>
+<section class="s alt" id="servicos">
+  <div class="wrap">
+    <p class="eyebrow">Serviços</p>
+    <h2>O que posso fazer por você</h2>
+    <p class="sub">Cada atendimento começa com uma conversa para entender o que você quer mudar. A hipnose complementa o cuidado médico e psicológico, não o substitui.</p>
+    <div class="grid">
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg></div><span class="tag">Individual</span><h3>Ansiedade e estresse</h3><p>Técnicas para reduzir a tensão do dia a dia, acalmar a mente e responder melhor a situações de pressão.</p><a href="#contato">Quero saber mais</a></article>
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></div><span class="tag">Individual</span><h3>Sono e relaxamento</h3><p>Rotina guiada e sessões para quem demora a dormir ou acorda cansado. Você leva um áudio para praticar em casa.</p><a href="#contato">Quero saber mais</a></article>
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><span class="tag">Individual</span><h3>Hábitos e vícios</h3><p>Apoio para parar de fumar, reduzir o açúcar, roer unhas e outros hábitos que você quer deixar para trás.</p><a href="#contato">Quero saber mais</a></article>
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><span class="tag">Individual</span><h3>Autoconfiança e foco</h3><p>Para falar em público, estudar, fazer provas ou entrar numa nova fase com mais segurança.</p><a href="#contato">Quero saber mais</a></article>
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></div><span class="tag">Empresas</span><h3>Consultoria e palestras</h3><p>Workshops sobre gestão do estresse, foco e comunicação para equipes. Formato sob medida.</p><a href="#contato">Pedir proposta</a></article>
+      <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><span class="tag">Online</span><h3>Sessão por vídeo</h3><p>O mesmo método, de onde você estiver. Basta um lugar silencioso e fones de ouvido.</p><a href="#contato">Quero saber mais</a></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;counter-reset:p;list-style:none;padding:0;margin:0;position:relative}
+.steps li{counter-increment:p;position:relative;padding-top:64px}
+.steps li::before{content:counter(p);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:1.5rem;font-weight:600;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 0 0 6px rgba(233,184,92,.14)}
+.steps li::after{content:"";position:absolute;top:22px;left:60px;right:-14px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:1.55rem;margin-bottom:8px}
+.steps p{color:var(--muted);font-size:.97rem}
+@media (max-width:700px){.steps li::after{display:none}}
+</style>
+<section class="s" id="como-funciona">
+  <div class="wrap">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Quatro passos, do primeiro contato ao resultado</h2>
+    <p class="sub">Nada de surpresa. Você sabe o que vai acontecer antes de cada etapa.</p>
+    <ol class="steps">
+      <li><h3>Conversa inicial</h3><p>15 minutos, sem custo, para você tirar dúvidas e eu entender seu objetivo.</p></li>
+      <li><h3>Plano da sessão</h3><p>Definimos juntos o que trabalhar e como saber que está funcionando.</p></li>
+      <li><h3>Sessão de hipnose</h3><p>Cerca de 60 minutos. Você relaxa, fica consciente e pode interromper quando quiser.</p></li>
+      <li><h3>Acompanhamento</h3><p>Prática curta em casa e retorno por mensagem. A maioria dos casos leva de 3 a 6 sessões.</p></li>
+    </ol>
+    <p style="margin-top:24px;font-size:.8rem;color:var(--muted)">Durações e quantidade de sessões são exemplos. Ajuste ao seu atendimento.</p>
+  </div>
+</section>
+
+<style>
+#respire{background:radial-gradient(70% 90% at 50% 50%,#12243f 0,var(--bg2) 70%);border-block:1px solid var(--line);text-align:center;overflow:hidden}
+#respire .sub{margin-inline:auto}
+.breath{position:relative;width:260px;height:260px;margin:0 auto 30px;display:grid;place-items:center}
+.breath .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(233,184,92,.35)}
+.breath .ring.r2{inset:-26px;border-color:rgba(95,184,176,.25)}
+.breath .ring.r3{inset:-54px;border-color:rgba(95,184,176,.12)}
+#bola{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--accent2),var(--accent) 55%,#a87a2a);box-shadow:0 0 70px rgba(233,184,92,.45);transform:scale(.8);transition:transform 4s ease-in-out}
+#fase{position:absolute;font-family:var(--display);font-size:1.7rem;font-weight:600;color:var(--accent-ink);pointer-events:none}
+#respire .btn{margin-top:4px}
+</style>
+<section class="s" id="respire">
+  <div class="wrap">
+    <p class="eyebrow">Experimente agora</p>
+    <h2>Um minuto para desacelerar</h2>
+    <p class="sub">Acompanhe a bola: inspire quando ela crescer, solte o ar quando ela diminuir. É um pedaço do que trabalhamos nas sessões.</p>
+    <div class="breath"><div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div><div id="bola"></div><div id="fase" aria-live="polite">Pronto?</div></div>
+    <button class="btn" id="btnResp" type="button">Começar</button>
+  </div>
+</section>
+
+<style>
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.video{display:flex;flex-direction:column;gap:12px;text-decoration:none;group:v}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#101c36;transition:border-color .3s,transform .35s}
+.thumb::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,#17284a 0 10deg,#0f1b34 10deg 20deg);animation:spin 40s linear infinite;transition:filter .3s}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,16,29,.85))}
+.video:hover .thumb{border-color:var(--accent);transform:translateY(-4px)}
+.video:hover .thumb::before{animation-duration:8s}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));z-index:1;display:grid;place-items:center;transition:transform .25s;box-shadow:0 0 0 0 rgba(233,184,92,.5);animation:ping 2.6s ease-out infinite}
+.play::before{content:"";margin-left:5px;border-left:18px solid var(--accent-ink);border-block:11px solid transparent}
+@keyframes ping{70%{box-shadow:0 0 0 18px rgba(233,184,92,0)}100%{box-shadow:0 0 0 0 rgba(233,184,92,0)}}
+.video:hover .play{transform:scale(1.1)}
+.dur{position:absolute;right:10px;bottom:10px;z-index:1;background:rgba(0,0,0,.65);padding:2px 8px;border-radius:6px;font-size:.8rem;font-variant-numeric:tabular-nums}
+.video h3{font-size:1.45rem}
+.video p{color:var(--muted);font-size:.93rem}
+</style>
+<section class="s alt" id="videos">
+  <div class="wrap">
+    <p class="eyebrow">Vídeos</p>
+    <h2>Veja o trabalho antes de agendar</h2>
+    <p class="sub">Vídeos curtos sobre o que acontece em uma sessão e o que a hipnose pode e não pode fazer.</p>
+    <div class="videos" id="lista-videos"></div>
+    <p style="margin-top:22px;font-size:.8rem;color:var(--muted)">Vídeos de exemplo. No site final, cada cartão toca o seu vídeo do YouTube.</p>
+  </div>
+</section>
+
+<style>
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+blockquote{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 26px 26px;transition:transform .35s,border-color .3s}
+blockquote:hover{transform:translateY(-5px);border-color:rgba(233,184,92,.5)}
+blockquote::before{content:"“";position:absolute;top:2px;left:20px;font-family:var(--display);font-size:5rem;line-height:1;color:var(--accent);opacity:.55}
+blockquote p{font-family:var(--display);font-size:1.35rem;line-height:1.35;margin-top:14px}
+blockquote footer{margin-top:16px;color:var(--muted);font-size:.9rem}
+</style>
+<section class="s" id="depoimentos">
+  <div class="wrap">
+    <p class="eyebrow">Depoimentos</p>
+    <h2>O que dizem quem já fez as sessões</h2>
+    <p class="sub">Textos de exemplo. Substitua por depoimentos reais, com autorização de cada pessoa.</p>
+    <div class="quotes">
+      <blockquote><p>Em três sessões voltei a dormir a noite inteira. Eu não acreditava que seria assim tranquilo.</p><footer>Exemplo · Marina, 34 anos</footer></blockquote>
+      <blockquote><p>Fumei por 15 anos. Hoje faz oito meses que parei e não sinto aquela ansiedade de antes.</p><footer>Exemplo · Carlos, 47 anos</footer></blockquote>
+      <blockquote><p>Apresentei meu TCC sem tremer. A preparação com ele fez toda a diferença.</p><footer>Exemplo · Júlia, 23 anos</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{max-width:780px;margin-top:30px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-family:var(--display);font-size:1.45rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .25s}
+summary:hover{color:var(--accent)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);font-size:1.3rem;line-height:1;transition:transform .3s,background .3s}
+details[open] summary::after{transform:rotate(45deg);background:rgba(233,184,92,.12)}
+details p{color:var(--muted);margin-top:12px;animation:rise .5s both}
+</style>
+<section class="s alt" id="duvidas">
+  <div class="wrap">
+    <p class="eyebrow">Dúvidas frequentes</p>
+    <h2>Perguntas que todo mundo faz</h2>
+    <div class="faq">
+      <details open><summary>Vou perder o controle ou dormir?</summary><p>Não. Você permanece consciente, ouve tudo e pode abrir os olhos quando quiser. A sensação é de relaxamento profundo com atenção concentrada.</p></details>
+      <details><summary>Todo mundo pode ser hipnotizado?</summary><p>A maioria das pessoas responde bem, principalmente quando quer a mudança e se sente seguro. Na conversa inicial eu explico o que esperar no seu caso.</p></details>
+      <details><summary>Quantas sessões vou precisar?</summary><p>Depende do objetivo. Muitos casos avançam em 3 a 6 sessões. Eu aviso com honestidade se o seu caso pede outro tipo de acompanhamento.</p></details>
+      <details><summary>Hipnose substitui terapia ou tratamento médico?</summary><p>Não. Ela complementa. Se você já faz tratamento, continue e converse com seu profissional sobre a hipnose.</p></details>
+      <details><summary>Posso fazer online?</summary><p>Sim. A sessão por vídeo funciona bem. Você só precisa de um lugar tranquilo, fones de ouvido e conexão estável.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+#contato{background:radial-gradient(80% 100% at 85% 100%,#13294a 0,var(--bg) 65%)}
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:52px}
+.contact .info p{color:var(--muted);margin-top:14px}
+.contact ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;color:var(--muted)}
+.contact li b{color:var(--text)}
+form{background:rgba(20,32,57,.8);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;padding:30px;display:grid;gap:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+label{display:grid;gap:6px;font-size:.92rem;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .25s,box-shadow .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(233,184,92,.14)}
+textarea{min-height:90px;resize:vertical}
+#resultado{display:none;border:1px dashed var(--accent);border-radius:12px;padding:16px;font-size:.93rem;color:var(--muted)}
+#resultado .btn{margin-top:12px}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+</style>
+<section class="s" id="contato">
+  <div class="wrap contact">
+    <div class="info">
+      <p class="eyebrow">Contato</p>
+      <h2>Vamos conversar sobre o que você quer mudar</h2>
+      <p>Preencha o formulário. A mensagem abre pronta no WhatsApp e eu respondo em até um dia útil.</p>
+      <ul>
+        <li><b>WhatsApp:</b> (00) 00000-0000</li>
+        <li><b>Atendimento:</b> segunda a sábado, com hora marcada</li>
+        <li><b>Local:</b> Cidade, UF, e online</li>
+      </ul>
+      <p style="font-size:.8rem">Dados de contato de exemplo.</p>
+    </div>
+    <form id="form" novalidate>
+      <label for="nome">Seu nome<input id="nome" name="nome" autocomplete="name" required></label>
+      <label for="obj">O que você quer trabalhar?
+        <select id="obj" name="obj">
+          <option>Ansiedade e estresse</option><option>Sono e relaxamento</option><option>Hábitos e vícios</option>
+          <option>Autoconfiança e foco</option><option>Consultoria para empresa</option><option>Outro assunto</option>
+        </select>
+      </label>
+      <label for="fmt">Formato
+        <select id="fmt" name="fmt"><option>Presencial</option><option>Online</option><option>Ainda não sei</option></select>
+      </label>
+      <label for="msg">Quer contar mais? (opcional)<textarea id="msg" name="msg"></textarea></label>
+      <button class="btn" type="submit">Preparar mensagem</button>
+      <div id="resultado" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer.f{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-size:.88rem}
+footer.f .wrap{display:grid;gap:10px}
+</style>
+<footer class="f">
+  <div class="wrap">
+    <p><b style="color:var(--text)">Lúcio Andrade Hipnoterapia</b> · Cidade, UF</p>
+    <p>A hipnoterapia é um recurso complementar e não substitui diagnóstico, tratamento médico ou psicológico. Resultados variam de pessoa para pessoa.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Edite aqui: número com DDI e DDD, e os vídeos (id do YouTube em "id").
+  var WHATSAPP = "5500000000000";
+  var VIDEOS = [
+    {id:"", titulo:"O que acontece em uma sessão", desc:"Do primeiro minuto ao final, em linguagem simples.", dur:"6:40"},
+    {id:"", titulo:"Mitos e verdades sobre hipnose", desc:"O que a hipnose pode e não pode fazer.", dur:"8:15"},
+    {id:"", titulo:"Exercício de relaxamento guiado", desc:"Cinco minutos para praticar em casa.", dur:"5:02"}
+  ];
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Vídeos
+  var box = document.getElementById("lista-videos");
+  VIDEOS.forEach(function(v){
+    var a = document.createElement("a");
+    a.className = "video";
+    a.href = v.id ? "https://www.youtube.com/watch?v=" + v.id : "https://www.youtube.com/";
+    a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<div class="thumb"><span class="play"></span><span class="dur"></span></div><h3></h3><p></p>';
+    a.querySelector(".dur").textContent = v.dur;
+    a.querySelector("h3").textContent = v.titulo;
+    a.querySelector("p").textContent = v.desc;
+    box.appendChild(a);
+  });
+
+  // Formulário -> WhatsApp
+  var form = document.getElementById("form"), out = document.getElementById("resultado");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nome = form.nome.value.trim();
+    if(!nome){ form.nome.focus(); out.style.display="block"; out.textContent="Digite seu nome para continuar."; return; }
+    var t = "Olá, Lúcio! Meu nome é " + nome + ". Quero trabalhar: " + form.obj.value + ". Formato: " + form.fmt.value + "." + (form.msg.value.trim() ? " " + form.msg.value.trim() : "");
+    out.style.display = "block";
+    out.innerHTML = "Mensagem pronta:<br><i></i><br><a class='btn' target='_blank' rel='noopener'>Abrir no WhatsApp</a>";
+    out.querySelector("i").textContent = t;
+    out.querySelector("a").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+  });
+
+  // Barra de progresso e cabeçalho
+  var prog = document.getElementById("prog"), top = document.getElementById("topbar");
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")";
+    top.classList.toggle("scrolled", scrollY > 10);
+  }
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // Aparecer ao rolar
+  var alvos = document.querySelectorAll(".s h2, .s .sub, .about > *, .card, .steps li, .video, blockquote, .faq details, .contact > *");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    alvos.forEach(function(el,i){ el.classList.add("rv"); el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+  }
+
+  // Brilho que segue o mouse nos cards
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("pointermove", function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  // Respiração guiada
+  var bola = document.getElementById("bola"), fase = document.getElementById("fase"), btn = document.getElementById("btnResp");
+  var rodando = false, timer;
+  function ciclo(){
+    if(!rodando) return;
+    fase.textContent = "Inspire"; bola.style.transition = "transform 4s ease-in-out"; bola.style.transform = "scale(1.25)";
+    timer = setTimeout(function(){
+      if(!rodando) return;
+      fase.textContent = "Segure";
+      timer = setTimeout(function(){
+        if(!rodando) return;
+        fase.textContent = "Solte"; bola.style.transition = "transform 6s ease-in-out"; bola.style.transform = "scale(.8)";
+        timer = setTimeout(ciclo, 6000);
+      }, 2000);
+    }, 4000);
+  }
+  btn.addEventListener("click", function(){
+    rodando = !rodando;
+    clearTimeout(timer);
+    if(rodando){ btn.textContent = "Pausar"; ciclo(); }
+    else { btn.textContent = "Continuar"; fase.textContent = "Pausado"; bola.style.transform = "scale(.8)"; }
+  });
+
+  // Espiral e partículas do topo, com leve parallax do mouse
+  var c = document.getElementById("espiral"), g = c.getContext("2d"), hero = document.getElementById("topo");
+  var W, H, ang = 0, px = 0, py = 0, tx = 0, ty = 0, dpr = Math.min(devicePixelRatio || 1, 2), P = [];
+  function resize(){
+    W = hero.clientWidth; H = hero.clientHeight;
+    c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr,0,0,dpr,0,0);
+    P = []; for(var i=0;i<46;i++) P.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.6+.4, v:Math.random()*.25+.05, o:Math.random()*.5+.2});
+  }
+  resize(); addEventListener("resize", resize);
+  hero.addEventListener("pointermove", function(e){
+    var r = hero.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5;
+  });
+  function draw(){
+    px += (tx - px) * .05; py += (ty - py) * .05;
+    g.clearRect(0,0,W,H);
+    var size = Math.min(W * .9, 720), cx = W * (W > 800 ? .72 : .6) + px * 40, cy = H * .5 + py * 30;
+    g.save(); g.translate(cx,cy); g.rotate(ang);
+    var k = size / 760;
+    for(var arm=0; arm<3; arm++){
+      g.beginPath();
+      for(var t=0; t<26; t+=0.05){
+        var r = (8 + t*14) * k, a = t + arm*2.094;
+        var x = r*Math.cos(a), y = r*Math.sin(a);
+        if(t===0) g.moveTo(x,y); else g.lineTo(x,y);
+      }
+      g.strokeStyle = arm===0 ? "rgba(233,184,92,.5)" : "rgba(95,184,176,.3)";
+      g.lineWidth = 1.5; g.stroke();
+    }
+    g.restore();
+    for(var i=0;i<P.length;i++){
+      var p = P[i]; p.y -= p.v; if(p.y < -4){ p.y = H + 4; p.x = Math.random()*W; }
+      g.beginPath(); g.arc(p.x + px*18*p.r, p.y, p.r, 0, 6.283);
+      g.fillStyle = "rgba(245,209,137," + p.o + ")"; g.fill();
+    }
+  }
+  function loop(){ ang += 0.0015; draw(); if(!reduce) requestAnimationFrame(loop); }
+  loop();
+})();
+</script>
+</body>
+</html>
