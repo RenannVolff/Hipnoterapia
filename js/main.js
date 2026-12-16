@@ -9,7 +9,8 @@
     H.safe("videos", H.videos);
     H.safe("contactForm", H.contactForm);
     H.safe("breathing", H.breathing);
-    H.safe("effects", H.effects);   /* depois de videos, para incluir os cartões criados */
+    H.safe("effects", H.effects);
+    H.safe("reveal", H.reveal);     /* depois de videos, para incluir os cartões criados */
     H.safe("heroCanvas", H.heroCanvas);
     H.safe("seo", H.seo);
   }

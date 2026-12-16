@@ -1,4 +1,4 @@
-/* Efeitos de página: barra de progresso, cabeçalho, aparecer ao rolar e brilho nos cards. */
+/* Efeitos de página: barra de progresso, cabeçalho e brilho nos cards. (A revelação ao rolar fica em reveal.js.) */
 (function () {
   "use strict";
   var H = window.Hipno;
@@ -16,21 +16,6 @@
       if (!ticking) { ticking = true; window.requestAnimationFrame(atualizar); }
     }, { passive: true });
     atualizar();
-
-    /* Aparecer ao rolar. As classes são colocadas por aqui, então sem JS tudo fica visível. */
-    var alvos = H.$$(".s h2, .s .sub, .about > *, .card, .steps li, .video, blockquote, .faq details, .contact > *");
-    if ("IntersectionObserver" in window && !H.reduceMotion()) {
-      var io = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.12 });
-      alvos.forEach(function (el, i) {
-        el.classList.add("rv");
-        el.style.transitionDelay = (i % 3) * 90 + "ms";
-        io.observe(el);
-      });
-    }
 
     /* Brilho que segue o mouse nos cards */
     H.$$(".card").forEach(function (c) {

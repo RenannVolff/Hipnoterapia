@@ -1,0 +1,52 @@
+/* Animação ao rolar a página.
+   Uma regra só para todos os blocos (mesma distância, duração e curva, definidas em tokens.css).
+   A classe .rv é colocada pelo JS (js/modules/reveal.js); sem JS tudo fica visível.
+
+   Importante: a entrada usa "animation" com fill-mode "backwards", e não "transition".
+   Assim ela nunca disputa com o efeito de hover (subir ao passar o mouse) e não deixa
+   atraso nenhum depois que o bloco já apareceu. */
+
+@keyframes reveal { from { opacity: var(--rv-from); transform: translateY(var(--rv-dist)); } }
+@keyframes pop    { from { opacity: 0; transform: scale(.6); } }
+@keyframes draw   { from { stroke-dashoffset: 1; } }
+@keyframes line   { from { transform: scaleX(0); } }
+
+/* ---------- Estado antes de aparecer ---------- */
+.rv:not(.in) { opacity: var(--rv-from); transform: translateY(var(--rv-dist)); }
+
+/* ---------- Entrada dos blocos (títulos, textos, caixas) ---------- */
+.rv.in { animation: reveal var(--rv-dur) var(--rv-ease) var(--rv-delay, 0ms) backwards; }
+
+/* ---------- Ícones: entram um instante depois da caixa que os contém ---------- */
+/* Ícone dos serviços: o quadrado aparece e o desenho é traçado */
+.card.rv:not(.in) .ic { opacity: 0; transform: scale(.6); }
+.card.rv.in .ic { animation: pop .6s var(--rv-ease) calc(var(--rv-delay, 0ms) + 150ms) backwards; }
+
+.card .ic svg * { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.card.rv:not(.in) .ic svg * { stroke-dashoffset: 1; }
+.card.rv.in .ic svg * { animation: draw .9s var(--rv-ease) calc(var(--rv-delay, 0ms) + 350ms) backwards; }
+
+/* Números dos passos e a linha que liga um passo ao outro */
+.steps li.rv:not(.in)::before { opacity: 0; transform: scale(.6); }
+.steps li.rv.in::before { animation: pop .6s var(--rv-ease) calc(var(--rv-delay, 0ms) + 150ms) backwards; }
+.steps li::after { transform-origin: left; }
+.steps li.rv:not(.in)::after { transform: scaleX(0); }
+.steps li.rv.in::after { animation: line .8s var(--rv-ease) calc(var(--rv-delay, 0ms) + 350ms) backwards; }
+
+/* Botão de play dos vídeos */
+.video.rv:not(.in) .play { opacity: 0; transform: scale(.6); }
+.video.rv.in .play {
+  animation:
+    pop .6s var(--rv-ease) calc(var(--rv-delay, 0ms) + 150ms) backwards,
+    ping 2.6s ease-out calc(var(--rv-delay, 0ms) + 750ms) infinite;
+}
+.video.soon.rv.in .play { animation: pop .6s var(--rv-ease) calc(var(--rv-delay, 0ms) + 150ms) backwards; }
+
+/* Aspas dos depoimentos */
+blockquote.rv:not(.in)::before { opacity: 0; transform: scale(.6); }
+blockquote.rv.in::before { animation: pop .7s var(--rv-ease) calc(var(--rv-delay, 0ms) + 200ms) backwards; }
+
+/* Impressão e salvar em PDF: tudo visível */
+@media print {
+  .rv:not(.in), .rv:not(.in) *, .rv:not(.in)::before, .rv:not(.in)::after { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
+}

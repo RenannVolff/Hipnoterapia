@@ -19,5 +19,14 @@
   --max: 1080px;
   --header-h: 66px;
 
+  /* Animação ao rolar: valores únicos para o site inteiro */
+  --rv-from: .4;                          /* opacidade inicial */
+  --rv-dist: 24px;                        /* distância percorrida */
+  --rv-dur: .7s;                          /* duração */
+  --rv-ease: cubic-bezier(.2, .7, .2, 1); /* curva */
+  --rv-step: 80ms;                        /* atraso entre itens da mesma linha */
+  --lift: -6px;                           /* subida ao passar o mouse */
+  --hover-line: rgba(233, 184, 92, .55);  /* borda ao passar o mouse */
+
   color-scheme: dark;
 }

@@ -78,12 +78,8 @@ img, svg, canvas { max-width: 100%; }
 }
 .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--teal); }
 
-/* Aparecer ao rolar (a classe .rv é adicionada pelo JS, então sem JS tudo fica visível) */
-.rv { opacity: .55; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
-.rv.in { opacity: 1; transform: none; }
-
 @keyframes spin { to { transform: rotate(360deg); } }
-@keyframes rise { from { opacity: .4; transform: translateY(24px); } }
+@keyframes rise { from { opacity: var(--rv-from); transform: translateY(var(--rv-dist)); } }
 
 @media (max-width: 700px) { .s { padding: 72px 0; } }
 
