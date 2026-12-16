@@ -1,0 +1,23 @@
+/* Design tokens: cores, tipografia e medidas usadas em todo o site.
+   Para mudar a identidade visual, edite apenas este arquivo. */
+:root {
+  --bg: #0a101d;
+  --bg2: #0f1829;
+  --card: #142039;
+  --line: #24365c;
+  --text: #e8ecf5;
+  --muted: #a3afc7;
+  --accent: #e9b85c;
+  --accent2: #f5d189;
+  --accent-ink: #1a1305;
+  --teal: #5fb8b0;
+
+  --display: "Cormorant Garamond", Georgia, serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 18px;
+  --max: 1080px;
+  --header-h: 66px;
+
+  color-scheme: dark;
+}
